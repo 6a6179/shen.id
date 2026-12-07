@@ -38,6 +38,17 @@
       ],
       "versions": [
         {
+          "version": "21.38.2",
+          "buildVersion": "21.38.2",
+          "marketingVersion": "21.38.2 / uYouEnhanced 3.0.5",
+          "date": "2026-12-07T00:00:00-05:00",
+          "localizedDescription": "Current YouTube IPA: \"21.38.2\"\nCurrent uYou Version: \"3.0.5 (Unofficial)\"\n\nRELEASE 21.38.2 - 3.0.5: (2026-12-07)\n\n• Updated for YouTube 21.38.2\n• Fixed YouTube-X by contributor Egaliterrier\n• Fixed Hide Fullscreen Button & YTVideoOverlay by contributor synistr\n• tiny Bug fixes and tiny stability improvements",
+          "downloadURL": "https://archive.org/download/YouTubeRebornPlus_19.10.5-4.2.6/yt-uYE-21382-305.ipa",
+          "size": 161957396,
+          "minOSVersion": "17.0",
+          "sha256": "fd15eac39f332bba56300edb0e5a21ed45f5757101b37aff78231c3225676253"
+        },
+        {
           "version": "21.20.4",
           "buildVersion": "21.20.4",
           "marketingVersion": "21.20.4 / uYouEnhanced 3.0.5",
@@ -100,11 +111,11 @@
           "NSUserTrackingUsageDescription": "To personalize ads and provide ad measurement, YouTube will link activity from this app with activity from non-Google apps and websites."
         }
       },
-      "version": "21.20.4",
-      "versionDate": "2026-10-09T00:00:00-05:00",
-      "versionDescription": "Current YouTube IPA: \"21.20.4\"\nCurrent uYou Version: \"3.0.5 (Unofficial)\"\n\nRELEASE 21.20.4 - 3.0.5: (2026-10-09)\n\n• Updated for YouTube 21.20.4\n• Reworked uYou downloads (now finish reliably)\n• Added uYouEnhanced Debug Logs\n• Restored BigYTMiniPlayer\n• Fixed 25 reported issues\n• Bug fixes and stability improvements",
-      "downloadURL": "https://archive.org/download/YouTubeRebornPlus_19.10.5-4.2.6/yt-uYE-21204-305.ipa",
-      "size": 154391978
+      "version": "21.38.2",
+      "versionDate": "2026-12-07T00:00:00-05:00",
+      "versionDescription": "Current YouTube IPA: \"21.38.2\"\nCurrent uYou Version: \"3.0.5 (Unofficial)\"\n\nRELEASE 21.38.2 - 3.0.5: (2026-12-07)\n\n• Updated for YouTube 21.38.2\n• Fixed YouTube-X by contributor Egaliterrier\n• Fixed Hide Fullscreen Button & YTVideoOverlay by contributor synistr\n• tiny Bug fixes and tiny stability improvements",
+      "downloadURL": "https://archive.org/download/YouTubeRebornPlus_19.10.5-4.2.6/yt-uYE-21382-305.ipa",
+      "size": 161957396
     },
     {
       "name": "Hop",
