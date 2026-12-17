@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-07T08:14:48Z",
+  "generatedAt": "2026-12-17T05:56:01Z",
   "apps": [
     {
       "name": "uYouEnhanced",
       "sourceRepository": "https://github.com/arichornlover/uYouEnhanced",
       "sourceFeed": "https://raw.githubusercontent.com/arichornlover/arichornlover.github.io/main/apps.json",
-      "downloadURL": "https://archive.org/download/YouTubeRebornPlus_19.10.5-4.2.6/yt-uYE-21382-305.ipa",
-      "size": 161957396,
-      "sha256": "fd15eac39f332bba56300edb0e5a21ed45f5757101b37aff78231c3225676253"
+      "downloadURL": "https://archive.org/download/YouTubeRebornPlus_19.10.5-4.2.6/yt-uYE-21495-306.ipa",
+      "size": 169707818,
+      "sha256": "fc9ed91a4ea9869007e378eea0aa287af00b0d5eebaafa8956dfe2694dcf5755"
     },
     {
       "name": "Hop",

@@ -38,6 +38,17 @@
       ],
       "versions": [
         {
+          "version": "21.49.5",
+          "buildVersion": "21.49.5",
+          "marketingVersion": "21.49.5 / uYouEnhanced 3.0.6",
+          "date": "2026-12-16T00:00:00-06:00",
+          "localizedDescription": "Current YouTube IPA: \"21.49.5\"\nCurrent uYou Version: \"3.0.6 (Unofficial)\"\n\nRELEASE 21.49.5 - 3.0.6: (2026-12-16)\n\n• Updated to YouTube 21.49.5 and uYou 3.0.6 (Unofficial).\n• Added original-audio selection, Floaty Pivot Bar, filters for Shorts shelves and upcoming streams, a Messages-button toggle, History upload dates, and optional thumbnail still frames.\n• Redesigned settings; improved Notifications-tab compatibility, setting persistence, Shorts filtering, SponsorBlock controls, comment themes, and download reliability.\n• Updated App Version Spoofer through YouTube 21.50.4; settings exports are namespaced while older exports remain importable.\n• Fixed 35 reported issues and included broad stability, compatibility, and localization improvements, while preserving YouTubeLegacy support for older YouTube versions.",
+          "downloadURL": "https://archive.org/download/YouTubeRebornPlus_19.10.5-4.2.6/yt-uYE-21495-306.ipa",
+          "size": 169707818,
+          "minOSVersion": "17.0",
+          "sha256": "fc9ed91a4ea9869007e378eea0aa287af00b0d5eebaafa8956dfe2694dcf5755"
+        },
+        {
           "version": "21.38.2",
           "buildVersion": "21.38.2",
           "marketingVersion": "21.38.2 / uYouEnhanced 3.0.5",
@@ -111,11 +122,11 @@
           "NSUserTrackingUsageDescription": "To personalize ads and provide ad measurement, YouTube will link activity from this app with activity from non-Google apps and websites."
         }
       },
-      "version": "21.38.2",
-      "versionDate": "2026-12-07T00:00:00-05:00",
-      "versionDescription": "Current YouTube IPA: \"21.38.2\"\nCurrent uYou Version: \"3.0.5 (Unofficial)\"\n\nRELEASE 21.38.2 - 3.0.5: (2026-12-07)\n\n• Updated for YouTube 21.38.2\n• Fixed YouTube-X by contributor Egaliterrier\n• Fixed Hide Fullscreen Button & YTVideoOverlay by contributor synistr\n• tiny Bug fixes and tiny stability improvements",
-      "downloadURL": "https://archive.org/download/YouTubeRebornPlus_19.10.5-4.2.6/yt-uYE-21382-305.ipa",
-      "size": 161957396
+      "version": "21.49.5",
+      "versionDate": "2026-12-16T00:00:00-06:00",
+      "versionDescription": "Current YouTube IPA: \"21.49.5\"\nCurrent uYou Version: \"3.0.6 (Unofficial)\"\n\nRELEASE 21.49.5 - 3.0.6: (2026-12-16)\n\n• Updated to YouTube 21.49.5 and uYou 3.0.6 (Unofficial).\n• Added original-audio selection, Floaty Pivot Bar, filters for Shorts shelves and upcoming streams, a Messages-button toggle, History upload dates, and optional thumbnail still frames.\n• Redesigned settings; improved Notifications-tab compatibility, setting persistence, Shorts filtering, SponsorBlock controls, comment themes, and download reliability.\n• Updated App Version Spoofer through YouTube 21.50.4; settings exports are namespaced while older exports remain importable.\n• Fixed 35 reported issues and included broad stability, compatibility, and localization improvements, while preserving YouTubeLegacy support for older YouTube versions.",
+      "downloadURL": "https://archive.org/download/YouTubeRebornPlus_19.10.5-4.2.6/yt-uYE-21495-306.ipa",
+      "size": 169707818
     },
     {
       "name": "Hop",
