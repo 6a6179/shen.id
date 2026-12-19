@@ -69,12 +69,19 @@ export function createGuide() {
 			return;
 		}
 		vertical = style.getPropertyValue('--vertical').trim() === '1';
+		let reach = 0;
 		for (const item of objectsOnScreen) {
 			if (!item.control) continue;
 			const rect = item.control.getBoundingClientRect();
+			// Keep every diagonal on the house side of its label when orbiting.
+			const below = vertical && (item.id === 'blog' || item.id === 'contact-open');
 			item.edge = item.left ? rect.left : rect.right;
-			item.elbow = item.left ? rect.right + 8 : rect.left - 12;
-			item.baseline = rect.bottom;
+			item.baseline = below ? rect.top : rect.bottom;
+			reach = Math.max(reach, rect.width);
+		}
+		if (vertical) {
+			// Line up the two pairs of elbows even though the words differ in width.
+			for (const item of objectsOnScreen) item.elbow = item.edge + (item.left ? 1 : -1) * (reach + 8);
 		}
 	}
 

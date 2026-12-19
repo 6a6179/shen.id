@@ -35,7 +35,42 @@
 		</div>
 	</div>
 </div>
+<div class="water-edge" aria-hidden="true"></div>
 <style>
+	.water-edge { display: none; }
+	@supports (-webkit-touch-callout: none) {
+		/* Safari tints the bottom toolbar from an opaque sticky element.
+		   Keep it at the end of the painting, with zero added scroll height. */
+		.water-edge {
+			--depth: 15px;
+			display: block;
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			pointer-events: none;
+			flex: none;
+			height: var(--depth);
+			margin: calc(-1 * var(--depth)) calc(-1 * var(--right)) 0 calc(-1 * var(--left));
+			background-color: color-mix(in srgb, #9bbcb5, #1d3348 calc(var(--dusk) * 100%));
+			mask-image: linear-gradient(transparent, black 94%);
+		}
+		/* Clear the toolbar tint when scrolling back up a long archive.
+		   A one-screen archive has no active scroll timeline. */
+		@supports (animation-timeline: scroll()) {
+			.water-edge {
+				/* Keep these longhands separate. Safari drops scroll() in the shorthand. */
+				animation-name: reach-water;
+				animation-fill-mode: backwards;
+				animation-timing-function: step-end;
+				animation-timeline: scroll(root);
+				animation-range: calc(100% - 2 * var(--depth)) calc(100% - var(--depth));
+			}
+			@keyframes reach-water {
+				from { visibility: hidden; }
+				to { visibility: visible; }
+			}
+		}
+	}
 	.landscape {
 		pointer-events: none;
 		width: calc(100% + var(--left) + var(--right)); margin-left: calc(-1 * var(--left));

@@ -201,6 +201,36 @@ async function checkZoomGuides() {
 	console.log('Passed guide positions during animated zoom and reset');
 }
 
+// The 402 x 660 viewport is the space left between Safari's two toolbars.
+async function checkPortraitGuides() {
+	const page = await browser.newPage({ isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+	await page.goto(origin);
+	await page.waitForSelector('body.live');
+	await page.evaluate(() => document.fonts.ready);
+	for (const [width, height] of [[320, 548], [402, 660], [390, 844], [768, 1024]]) {
+		await page.setViewportSize({ width, height });
+		const layout = await page.evaluate(async () => {
+			await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+			const controls = document.querySelector('.tools').getBoundingClientRect();
+			const labels = ['blog', 'contact-open'].map((id) => {
+				const rect = document.getElementById(id).getBoundingClientRect();
+				const line = document.querySelector('[data-for="' + id + '"] path');
+				const start = line.getPointAtLength(0);
+				const end = line.getPointAtLength(line.getTotalLength());
+				return { top: rect.top, rule: start.y, pin: end.y, gap: controls.top - rect.bottom };
+			});
+			return labels;
+		});
+		assert.equal(layout[0].top, layout[1].top);
+		for (const { top, rule, pin, gap } of layout) {
+			assert(Math.abs(rule - top) < 1 && pin < rule, 'A lower guide crossed its label at ' + width);
+			assert(gap >= 8, 'The lower links crowded the camera controls at ' + width);
+		}
+	}
+	await page.close();
+	console.log('Passed portrait guide placement and camera control spacing');
+}
+
 // Detect a blank buffer in ResizeObserver's paint, not just at the end of the drag.
 async function checkContinuity() {
 	const page = await browser.newPage({ viewport: { width: 1200, height: 780 }, reducedMotion: 'reduce' });
@@ -534,6 +564,7 @@ try {
 	await check(1280, 800, true);
 	await check(390, 844, true);
 	await checkZoomGuides();
+	await checkPortraitGuides();
 	await checkContinuity();
 	await check(1280, 800, false);
 	// Simulate a cache serving the previous model's texture dimensions.

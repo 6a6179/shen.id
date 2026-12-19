@@ -81,6 +81,9 @@ try {
 		assert(await landscape.evaluate((river) =>
 			river.getBoundingClientRect().top >= document.querySelector('.back').getBoundingClientRect().bottom
 		), 'The river must follow the last post and back link');
+		assert(await landscape.evaluate((river) =>
+			Math.abs(river.getBoundingClientRect().bottom + scrollY - document.scrollingElement.scrollHeight) < 1
+		), 'The river must reach the end of the archive without adding a gap');
 		const moon = landscape.locator('img').last();
 		assert.equal(await moon.evaluate((img) => getComputedStyle(img).opacity), '0');
 		await checkPageEdges(page);

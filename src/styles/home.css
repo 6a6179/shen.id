@@ -315,10 +315,14 @@ body:not(.turned) #reset,
 	}
 }
 
-/* On tall screens the two upper rooms have their labels above the roof. */
+/* In portrait, keep both pairs of rules outside the swept outline of
+   the roof and canal. At full tilt those reach 6.82 and 7.19 scene units
+   from the centre. Reserve space for the masthead, two links and controls. */
 @media (max-aspect-ratio: 9/10) and (min-height: 548px) {
 	body {
-		--unit: min(calc(100vw / 14.66), calc((100dvh - var(--top) - var(--bottom) - 199px) / 10.65));
+		--head-inset: max(var(--top), env(safe-area-inset-top));
+		--foot-inset: max(var(--bottom), env(safe-area-inset-bottom));
+		--unit: min(100vw / 14.66, (100dvh - var(--head-inset) - var(--foot-inset) - 238px) / 14);
 		--center: 50%;
 	}
 	nav {
@@ -333,7 +337,10 @@ body:not(.turned) #reset,
 	#ipa-copy,
 	#ipa-source,
 	#github {
-		bottom: calc(50% + 5.06 * var(--unit) + (50dvh - 5 * var(--unit) - var(--top) - 80px) * 0.32);
+		bottom: max(
+			50% + 6.82 * var(--unit) + 5px,
+			50% + 5.06 * var(--unit) + (50dvh - 5 * var(--unit) - var(--head-inset) - 80px) * 0.32
+		);
 	}
 	#ipa-copy,
 	#ipa-source,
@@ -346,7 +353,10 @@ body:not(.turned) #reset,
 	}
 	#contact-open,
 	#blog {
-		bottom: calc(50% - 5.2 * var(--unit) - (50dvh - 5 * var(--unit) - var(--bottom) - 44px) * 0.51);
+		/* Centre the row between the water and the 46px camera controls. */
+		--shore: calc(50% + 5.2 * var(--unit));
+		--controls: calc(100% - var(--foot-inset) - 46px);
+		top: max(50% + 7.19 * var(--unit) + 5px, (var(--shore) + var(--controls) - 44px) / 2);
 	}
 	.guide {
 		display: block;
