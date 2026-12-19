@@ -106,7 +106,7 @@ export function turntable(
 	}
 	function change() {
 		syncControls();
-		guide.hover();
+		guide.clear();
 		wake();
 	}
 	function restore() {

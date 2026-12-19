@@ -231,6 +231,68 @@ async function checkPortraitGuides() {
 	console.log('Passed portrait guide placement and camera control spacing');
 }
 
+// With motion enabled a normal phone tap ends faster than the desktop hover fade.
+async function checkQuickTaps() {
+	const page = await browser.newPage({
+		viewport: { width: 402, height: 660 },
+		isMobile: true,
+		hasTouch: true,
+		reducedMotion: 'no-preference',
+	});
+	page.setDefaultTimeout(8000);
+	await page.goto(origin);
+	await page.waitForSelector('body.live');
+	await page.evaluate(() => {
+		// Inspect the visual state at activation, before a link or dialog hides it.
+		window.taps = [];
+		document.addEventListener(
+			'click',
+			(event) => {
+				const link = event.target.closest('#links > *');
+				if (!link) return;
+				event.preventDefault();
+				event.stopPropagation();
+				const line = document.querySelector(`[data-for="${link.id}"].active path:not(.keyline)`);
+				window.taps.push([link.id, getComputedStyle(link).color, line && getComputedStyle(line).stroke]);
+			},
+			true,
+		);
+	});
+	const ids = ['ipa-copy', 'github', 'blog', 'contact-open'];
+	const pin = (id) =>
+		page.locator(`[data-for="${id}"] circle`).evaluate((c) => ({ x: c.cx.baseVal.value, y: c.cy.baseVal.value }));
+	for (const id of ids) await page.locator('#' + id).tap();
+	for (const id of ids) {
+		const { x, y } = await pin(id);
+		await page.touchscreen.tap(x, y);
+	}
+	await page.waitForSelector('#links .active', { state: 'detached' });
+	const red = 'rgb(189, 53, 28)';
+	assert.deepEqual(await page.evaluate(() => window.taps), [...ids, ...ids].map((id) => [id, red, red]));
+
+	const session = await page.context().newCDPSession(page);
+	const touch = (type, ...touchPoints) => session.send('Input.dispatchTouchEvent', { type, touchPoints });
+	const book = await pin('blog');
+	await touch('touchStart', book);
+	assert.equal(await page.locator('#blog.active').count(), 1);
+	await touch('touchCancel');
+	assert.equal(await page.locator('.guide .active').count(), 0);
+	await touch('touchStart', book);
+	await touch('touchMove', { x: book.x + 50, y: book.y });
+	await page.waitForSelector('#scene.dragging');
+	assert.equal(await page.locator('#links .active').count(), 0);
+	await touch('touchEnd');
+	assert.equal(await page.evaluate(() => window.taps.length), ids.length * 2);
+	await session.detach();
+
+	await page.locator('#zoom').tap();
+	await page.waitForSelector('body.zoomed');
+	await page.locator('#blog').tap();
+	assert.deepEqual(await page.evaluate(() => window.taps.at(-1).slice(0, 2)), ['blog', red]);
+	await page.close();
+	console.log('Passed quick taps on labels, objects and toolbar, touch cancellation and drag');
+}
+
 // Detect a blank buffer in ResizeObserver's paint, not just at the end of the drag.
 async function checkContinuity() {
 	const page = await browser.newPage({ viewport: { width: 1200, height: 780 }, reducedMotion: 'reduce' });
@@ -565,6 +627,7 @@ try {
 	await check(390, 844, true);
 	await checkZoomGuides();
 	await checkPortraitGuides();
+	await checkQuickTaps();
 	await checkContinuity();
 	await check(1280, 800, false);
 	// Simulate a cache serving the previous model's texture dimensions.

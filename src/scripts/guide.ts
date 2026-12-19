@@ -25,13 +25,13 @@ const objects: { id: string; center: Point; pin: Point; size: number }[] = [
 	{ id: 'cat', center: [-1.33, 0.723, 2.143], pin: [-1.33, 1.06, 2.143], size: 0.964 },
 ];
 
-export function createGuide() {
-	const svg = document.querySelector<SVGSVGElement>('.guide')!;
-	const poster = document.querySelector<HTMLImageElement>('#poster')!;
-	const canvas = document.querySelector<HTMLCanvasElement>('#scene')!;
-	const tip = document.getElementById('tip')!;
+export function createGuide(root: HTMLElement) {
+	const svg = root.querySelector<SVGSVGElement>('.guide')!;
+	const poster = root.querySelector<HTMLImageElement>('#poster')!;
+	const canvas = root.querySelector<HTMLCanvasElement>('#scene')!;
+	const tip = root.querySelector<HTMLElement>('#tip')!;
 	const objectsOnScreen = objects.map((item) => {
-		const control = document.getElementById(item.id);
+		const control = root.querySelector<HTMLElement>('#' + item.id);
 		const tag = svg.querySelector<SVGGElement>(`[data-for="${item.id}"]`);
 		return {
 			...item,
@@ -163,7 +163,7 @@ export function createGuide() {
 		return nearest;
 	}
 
-	function hover(id?: string, inScene = false) {
+	function highlight(id?: string, inScene = false) {
 		active = id;
 		tip.hidden = true;
 		for (const o of objectsOnScreen) {
@@ -179,11 +179,52 @@ export function createGuide() {
 		canvas.classList.toggle('pointing', !!id && inScene);
 	}
 
+	// A touch ends with pointerleave, often before the hover fade is visible.
+	// Keep the label, line and house in sync through the tap and native click.
+	let touchId: number | undefined;
+	let releaseTimer = 0;
+	function hover(id?: string, inScene = false) {
+		if (touchId === undefined) highlight(id, inScene);
+	}
+	function clear() {
+		if (touchId !== undefined) {
+			clearTimeout(releaseTimer);
+			touchId = undefined;
+			root.classList.remove('pressing');
+		}
+		highlight();
+	}
+
+	root.addEventListener('pointerdown', (event) => {
+		if (touchId !== undefined) clear();
+		if (event.pointerType !== 'touch' || !event.isPrimary || !(event.target instanceof Element)) return;
+		const id = event.target === canvas
+			? hit(event.clientX, event.clientY)
+			: event.target.closest('#links > *')?.id;
+		if (!id || id === 'cat') return;
+		touchId = event.pointerId;
+		root.classList.add('pressing');
+		highlight(id);
+	});
+	root.addEventListener('pointerup', (event) => {
+		if (event.pointerId === touchId) releaseTimer = window.setTimeout(clear, 200);
+	});
+	root.addEventListener('pointercancel', (event) => {
+		if (event.pointerId === touchId) clear();
+	});
+	document.addEventListener('visibilitychange', () => {
+		if (document.hidden && touchId !== undefined) clear();
+	});
+
 	for (const { control, id } of objectsOnScreen) {
 		if (!control) continue;
-		control.addEventListener('pointerenter', () => hover(id));
+		control.addEventListener('pointerenter', (event) => {
+			if (event.pointerType !== 'touch') hover(id);
+		});
 		control.addEventListener('pointerleave', () => hover());
-		control.addEventListener('focus', () => hover(id));
+		control.addEventListener('focus', () => {
+			if (control.matches(':focus-visible')) hover(id);
+		});
 		control.addEventListener('blur', () => hover());
 	}
 
@@ -195,6 +236,7 @@ export function createGuide() {
 		project,
 		hit,
 		hover,
+		clear,
 		get active() {
 			return active;
 		},

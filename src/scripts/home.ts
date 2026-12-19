@@ -50,7 +50,7 @@ export function mountHome(root: HTMLElement, lightLevel: () => number) {
 		footer.inert = false;
 		saved = undefined;
 	}
-	const guide = createGuide();
+	const guide = createGuide(root);
 	let house: { resize(): void; wake(): void } | undefined;
 
 	function resize() {
@@ -82,7 +82,7 @@ export function mountHome(root: HTMLElement, lightLevel: () => number) {
 		canvas.removeAttribute('tabindex');
 		canvas.setAttribute('aria-hidden', 'true');
 		root.querySelector<HTMLElement>('#instructions')!.hidden = true;
-		guide.hover();
+		guide.clear();
 		showPoster(lightLevel() >= 0.5);
 		resize();
 	}
@@ -144,7 +144,7 @@ export function mountHome(root: HTMLElement, lightLevel: () => number) {
 		zoomed = document.body.classList.contains('zoomed');
 		turned = document.body.classList.contains('turned');
 		root.querySelector<HTMLDialogElement>('dialog[open]')?.close();
-		guide.hover();
+		guide.clear();
 	}
 
 	function resume(placeholder: HTMLElement) {

@@ -558,4 +558,9 @@ body:not(.turned) #reset,
 			stroke-width 0.2s,
 			r 0.2s;
 	}
+	/* Touch gets full contrast on the first frame and the usual fade on release. */
+	#courtyard.pressing nav > *,
+	#courtyard.pressing .guide :is(path, circle) {
+		transition: none;
+	}
 }
