@@ -122,23 +122,26 @@ svg {
 @media (prefers-reduced-motion: no-preference) {
 	body:not(.zoomed) .mast h1, .masthead .signature { view-transition-name: signature; }
 	#light { view-transition-name: daylight; }
-	::view-transition-group(signature),
-	::view-transition-group(daylight) {
-		animation-duration: .33s;
-		animation-timing-function: cubic-bezier(.24,.74,.2,1);
+	::view-transition-group(*) {
+		animation-duration: .18s;
+		animation-timing-function: cubic-bezier(.2,.78,.2,1);
 	}
 	::view-transition-old(root), ::view-transition-new(root) {
 		mix-blend-mode: normal;
-		animation-duration: .32s;
+		animation-duration: .16s;
 		animation-fill-mode: both;
-		animation-timing-function: cubic-bezier(.33,.04,.2,1);
+		animation-timing-function: ease-out;
 	}
 	::view-transition-old(root) { animation-name: hold; }
 	::view-transition-new(root) { animation-name: reveal; }
 	@keyframes hold { from, to { opacity: 1; } }
 	@keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
-	[data-astro-transition-fallback="old"] main { animation: reveal .12s ease-in reverse both; }
-	[data-astro-transition-fallback="new"] main { animation: reveal .2s ease-out both; }
+	[data-astro-transition-fallback="new"] main { animation: reveal .16s ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+		animation: none;
+	}
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
 	/* In close-up the switch is in the opposite corner. Fade it with the view. */

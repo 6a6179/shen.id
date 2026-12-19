@@ -40,7 +40,7 @@ const image = new URL('/share.jpg', Astro.site);
 	<body class:list={['journal', article ? 'reading' : 'listing']}>
 		<a class="skip" href="#main">Skip to content</a>
 		<header class="masthead">
-			<a class="signature" href="/" aria-label="Jay Shen, home"><PorchCat />Jay Shen</a>
+			<a class="signature" href="/" aria-label="Jay Shen, home" data-astro-prefetch={article ? undefined : 'false'}><PorchCat />Jay Shen</a>
 			<Daylight />
 		</header>
 		<main id="main"><slot /></main>

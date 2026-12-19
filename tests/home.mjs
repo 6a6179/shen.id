@@ -293,6 +293,46 @@ async function checkQuickTaps() {
 	console.log('Passed quick taps on labels, objects and toolbar, touch cancellation and drag');
 }
 
+// Measure the requests on the critical path instead of using a machine-dependent
+// time limit. A warmed round trip, including browser history, needs no HTML or CSS.
+async function checkPreparedRoutes() {
+	const page = await browser.newPage({ viewport: { width: 402, height: 660 }, isMobile: true, hasTouch: true });
+	page.setDefaultTimeout(8000);
+	const requests = [];
+	page.on('request', (request) => {
+		const path = new URL(request.url()).pathname;
+		if (path === '/' || path === '/blog/' || request.resourceType() === 'stylesheet') requests.push(path);
+	});
+	const prepared = page.waitForResponse(origin + '/blog/');
+	await page.goto(origin);
+	await (await prepared).finished();
+	await page.waitForSelector('body.live');
+	assert.deepEqual(requests, ['/', '/blog/']);
+	const scene = await page.locator('#scene').elementHandle();
+	const settled = (selector) => page.waitForSelector('html:not([data-astro-transition]) ' + selector);
+	await page.locator('#blog').tap();
+	await settled('body.listing');
+	await page.locator('.back').tap();
+	await settled('body.live');
+	await page.goBack();
+	await settled('body.listing');
+	await page.locator('.signature').tap();
+	await settled('body.live');
+	assert.deepEqual(requests, ['/', '/blog/'], 'A page swap fetched HTML or CSS again');
+	assert(await scene.evaluate((el) => el === document.getElementById('scene')));
+
+	// A failed background fetch must not poison subsequent navigation.
+	await page.route(origin + '/', (route) => route.fulfill({ status: 503, body: 'Try again' }), { times: 1 });
+	const failed = page.waitForResponse(origin + '/');
+	await page.goto(origin + '/blog/');
+	assert.equal((await failed).status(), 503);
+	await page.locator('.back').tap();
+	await settled('body.live');
+	assert.equal(page.url(), origin + '/');
+	await page.close();
+	console.log('Passed prepared page swaps, history and recovery from a failed preload');
+}
+
 // Detect a blank buffer in ResizeObserver's paint, not just at the end of the drag.
 async function checkContinuity() {
 	const page = await browser.newPage({ viewport: { width: 1200, height: 780 }, reducedMotion: 'reduce' });
@@ -628,6 +668,7 @@ try {
 	await checkZoomGuides();
 	await checkPortraitGuides();
 	await checkQuickTaps();
+	await checkPreparedRoutes();
 	await checkContinuity();
 	await check(1280, 800, false);
 	// Simulate a cache serving the previous model's texture dimensions.
