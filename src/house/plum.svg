@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="830" viewBox="0 0 960 830">
+  <title>Plum blossoms over the canal</title>
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#78948b"/><stop offset="1" stop-color="#f7e9c9"/>
+    </linearGradient>
+    <g id="blossom">
+      <path fill="currentColor" d="M-5-10C-22-35 18-35 10-10C29-26 38 8 11 5C32 19 2 37 0 12C-5 36-34 18-12 5C-40 9-26-24-5-10Z"/>
+      <path fill="#952b1c" d="M-2-4L0-13L2-5L12-7L6 1L10 9L0 5L-9 12L-5 2L-14-3Z"/>
+      <circle r="4.2" fill="#ffe6a1"/>
+    </g>
+    <path id="swallow" d="M-57-19Q-20-21-3-3Q12-19 53-7Q23-6 4 7L15 27L-2 11L-16 24L-8 5Q-17-9-57-19Z"/>
+  </defs>
+  <rect width="960" height="830" fill="#fff4d6"/>
+  <path fill="url(#mist)" opacity=".66" d="M53 511L264 376L318 418L362 406L445 453L502 410L535 404L625 321L690 384L725 365L852 461L956 389V570H53Z"/>
+  <path fill="url(#mist)" d="M0 492L140 393L183 425L223 407L350 498L457 453L543 503L633 433L680 431L771 364L840 392L960 327V597H0Z"/>
+  <path fill="#78968a" d="M0 392Q118 412 190 478L270 463L395 539L482 552L304 562L0 546ZM960 364L779 428L631 526L547 549L800 539L960 527Z"/>
+  <path fill="#38625c" d="M960 424Q803 453 730 524L651 550L697 555L593 572L805 570L960 561ZM0 512L187 523L238 559L282 566L211 570L395 607L254 612L454 655L102 653L0 708Z"/>
+  <path fill="#759b91" opacity=".8" d="M960 593L662 588L710 597L537 616L753 611L604 637L960 670ZM451 572L540 570L521 577L431 576ZM332 592L472 593L424 598ZM468 632L557 622L542 631Z"/>
+  <g fill="#273936">
+    <use xlink:href="#swallow" transform="translate(570 266) rotate(-14)"/>
+    <use xlink:href="#swallow" transform="translate(665 224) scale(.62) rotate(22)"/>
+    <path d="M427 593Q481 602 559 592L535 605H446ZM476 593C478 559 521 562 528 593H517Q505 555 491 593ZM460 575L470 566L482 574ZM464 574H472L474 597H462Z"/>
+  </g>
+  <path fill="#49372b" d="M44 685Q106 617 146 542L164 497L187 438L184 391L211 355Q247 328 250 289L262 255L273 184L277 251L265 304L306 264L398 217L453 164L413 220L440 221L388 237L320 279L261 341L214 390L214 434L263 402L338 384L411 346L487 339L414 355L386 375L457 404L370 382L338 400L288 410L193 484Q184 551 124 637L105 683ZM213 356L163 319L119 226L165 296L188 302L174 223L196 305L222 321ZM315 270L328 159L340 212L378 170L343 229L332 255Z"/>
+  <path fill="#735641" d="M75 649L140 567L191 444L195 400L199 454L251 427L190 471L149 571ZM238 332L316 275L277 297ZM127 643L87 584L98 673ZM275 408L295 347L304 395Z"/>
+  <g color="#cd3323">
+    <use xlink:href="#blossom" transform="translate(181 312) scale(1.2)"/>
+    <use xlink:href="#blossom" transform="translate(240 330) rotate(29) scale(.81)"/>
+    <use xlink:href="#blossom" transform="translate(275 245) rotate(14)"/>
+    <use xlink:href="#blossom" transform="translate(332 251) rotate(51) scale(1.2)"/>
+    <use xlink:href="#blossom" transform="translate(405 220) scale(.8)"/>
+    <use xlink:href="#blossom" transform="translate(305 400) scale(1.38)"/>
+    <use xlink:href="#blossom" transform="translate(383 374) rotate(23) scale(.86)"/>
+    <use xlink:href="#blossom" transform="translate(210 449) scale(1.15)"/>
+  </g>
+  <g color="#e96a48">
+    <use xlink:href="#blossom" transform="translate(306 212) scale(.63)"/>
+    <use xlink:href="#blossom" transform="translate(363 172) scale(.7)"/>
+    <use xlink:href="#blossom" transform="translate(161 351) rotate(33) scale(.74)"/>
+    <use xlink:href="#blossom" transform="translate(337 429) scale(.72)"/>
+    <use xlink:href="#blossom" transform="translate(439 350) scale(.63)"/>
+  </g>
+  <g fill="#b92d1c">
+    <circle cx="449" cy="173" r="11"/><circle cx="169" cy="215" r="13"/>
+    <circle cx="349" cy="356" r="10"/><circle cx="468" cy="401" r="9"/>
+    <circle cx="216" cy="289" r="11"/><circle cx="283" cy="364" r="10"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+---
+import { glaze, paths } from '../house/monogram';
+---
+
+<svg class="porch-cat" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
+	{paths.map(({ d, color }) => <path class={color} fill={'#' + glaze[color].toString(16)} d={d} />)}
+</svg>
+
+<style>
+	.porch-cat {
+		display: block;
+		width: .94em;
+		height: .94em;
+		flex: none;
+		transform: translateY(-.076em);
+		stroke: none;
+	}
+	:global(.night) .fur { fill: #fff1dc; }
+	:global(.night) .eyes { fill: #292320; }
+</style>

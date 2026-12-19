@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="256" height="256" role="img" aria-label="Jay Shen · Koi">
+  <style>@media(prefers-color-scheme:dark){.fish{fill:#fff0ce}.eyes circle:last-child{fill:#173b4b}}@media(max-width:24px){.fin,.eyes{display:none}}</style>
+  <g fill="#de4523">
+    <path d="M26 6Q36 8 40 19Q44 14 53 13Q50 22 44 24C51 50 48 72 32 82C20 90 8 87 5 79C2 73 4 64 9 59C14 69 25 69 32 58C39 46 40 34 39 25Q27 22 26 6Z"/>
+    <path class="fin" d="M29 64Q28 56 34 51L38 56L31 70L33 75L39 71Q39 79 31 83Z"/>
+  </g>
+  <path class="fish" fill="#173b4b" d="M46 81Q48 72 56 67L56 76Q77 81 77 68C77 57 54 54 54 34C54 18 75 8 88 14C98 18 98 31 92 38C80 23 67 30 68 39C70 50 89 53 89 68C89 86 70 91 56 81Q52 93 40 94Q41 89 46 81Z"/>
+  <path class="fish fin" fill="#173b4b" d="M69 18Q61 9 54 12L61 25L69 27Z"/>
+  <g class="eyes" fill="#fff5de"><circle cx="13" cy="76" r="2.7"/><circle cx="87" cy="22" r="2.7"/></g>
+</svg>

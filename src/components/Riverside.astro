@@ -1,0 +1,69 @@
+<div class="landscape" aria-hidden="true">
+	<div class="bank">
+		<img src="/river.webp" alt="" width="3200" height="676" />
+		<img src="/river-night.webp" alt="" width="3200" height="676" />
+		<div class="skiff">
+			<svg viewBox="0 0 162 96">
+				<defs>
+					<radialGradient id="glimmer">
+						<stop stop-color="#ffda6e" stop-opacity=".9" />
+						<stop offset="1" stop-color="#ffaa40" stop-opacity="0" />
+					</radialGradient>
+				</defs>
+				<g class="ripples">
+					<path d="M8 69Q67 67 150 70L52 71L87 72L2 71ZM40 74L125 73L88 75L139 76L98 77L81 76L57 77ZM34 80L84 79L69 81ZM17 73H28L30 74H17ZM96 81L109 80L146 81L101 82L83 81ZM51 84L68 83L93 84L73 85Z" />
+					<path d="M45 76H54L59 78L52 79ZM48 81L58 80L57 82L46 83ZM48 86H60L51 88L46 87ZM55 90L61 91L52 92L47 91Z" opacity=".68" />
+					<path class="glow" fill="#ffc063" d="M98 71L114 72L100 73H96ZM93 74H110L104 75H98ZM93 77H108L110 78L98 79ZM103 81H112L94 83ZM96 86L104 85L102 88H95ZM96 91L104 90L100 92Z" />
+				</g>
+				<g class="punter">
+					<path d="M40 56Q49 41 48 35Q46 28 51 23L50 20Q48 16 52 14Q58 12 57 21L55 23L59 25L62 29L69 31L69 34L60 33L56 30L56 34L53 39L55 41L58 55H55L50 45L44 56ZM50 26L44 32L50 31L50 35L40 35L41 30L47 26Z" />
+					<path d="M42 18Q48 14 54 9L63 19L52 17Z" />
+					<path fill="none" stroke="currentColor" stroke-width="1.45" d="M16 78L73 6" />
+				</g>
+				<g class="boat">
+					<path d="M2 52Q34 58 65 57Q111 59 153 49Q145 61 124 66L32 66Q15 64 2 52Z" />
+					<path d="M62 58Q64 34 76 34H92Q100 36 102 55L103 58ZM60 57H104V60H60Z" />
+					<path d="M68 55Q71 32 81 37Q88 40 88 55ZM89 54Q91 31 95 39Q100 43 100 52Z" fill="var(--cover)" />
+					<path d="M74 54Q77 29 81 38Q84 42 84 54Z" />
+					<path fill="none" stroke="currentColor" stroke-width="1.75" d="M102 55V33H116M113 34V41" />
+					<path fill="none" stroke="var(--cover)" stroke-width="1.15" d="M22 59Q78 65 141 55" />
+					<circle class="glow" fill="url(#glimmer)" cx="113" cy="44" r="20" />
+					<rect x="110" y="40" width="6.5" height="8.5" rx="2" fill="var(--lantern)" />
+					<path d="M112 48H114V52Z" fill="var(--lantern)" />
+				</g>
+			</svg>
+		</div>
+	</div>
+</div>
+<style>
+	.landscape {
+		pointer-events: none;
+		width: calc(100% + var(--left) + var(--right)); margin-left: calc(-1 * var(--left));
+		flex: 1 0 min(14svh, 9rem); max-height: var(--river-height); margin-top: auto; position: relative;
+		container-type: size; overflow: clip;
+		z-index: -1;
+	}
+	:global(.archive:has(li + li)) + .landscape { flex-basis: var(--river-height); }
+	.bank {
+		position:absolute; left: 50%; bottom:0;
+		width:max(100%, 100cqh * 1600 / 338);
+		transform: translateX(-50%);
+		height:100%;
+	}
+	img { position:absolute; inset:0; width:100%; height:100%; }
+	img:first-child { opacity: calc(1 - var(--dusk)); }
+	img+img, .glow { opacity: var(--dusk); }
+	.skiff { position:absolute; width: min(9.75%, 48cqh); left:39.5%; bottom:4%; }
+	.skiff svg { width:100%; height:auto; color:#193635; fill:currentColor; stroke:none; --cover:#51695a; --lantern:#c33420; }
+	:global(.night) .skiff svg { color:#091321; --cover:#213445; --lantern:#ffda78; }
+	.ripples { opacity:.47; }
+	@media (prefers-reduced-motion:no-preference) {
+		.skiff { animation: drift 48s ease-in-out infinite alternate; }
+		.boat,.punter { animation: bob 5.2s ease-in-out infinite alternate; transform-origin: 74px 60px; }
+		.ripples { animation: current 4s ease-in-out infinite alternate; transform-origin: 78px 69px; }
+		@keyframes drift { from { transform:translateX(-27%); } to { transform:translateX(31%); } }
+		@keyframes bob { from { transform:translateY(.55px) rotate(-.5deg); } to { transform:translateY(-.5px) rotate(.52deg); } }
+		@keyframes current { from {transform: scaleX(.94);opacity:.37} to { transform:scale(1.07,.88);opacity:.54; } }
+	}
+	@media (max-height:31rem) { .skiff { width: min(6%, 56cqh); bottom:5%; } }
+</style>

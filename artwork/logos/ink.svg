@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="256" height="256" role="img" aria-label="Jay Shen · Ink">
+  <style>@media(prefers-color-scheme:dark){path{fill:#fff6df}}</style>
+  <path fill="#221d19" d="M20 33C30 33 43 29 52 23L53 24C51 36 45 60 38 72C31 84 23 90 14 89C7 88 4 83 4 78C4 70 14 68 17 74C18 77 17 81 15 83C22 84 26 73 29 64C31 57 33 46 34 39L20 36Z"/>
+  <path fill="#221d19" d="M94 18C84 32 73 38 52 44L50 40C66 34 79 27 83 21C68 21 58 35 59 44C60 53 82 55 83 67C84 79 67 89 53 89C41 89 34 81 42 72C46 68 51 67 59 66C50 72 47 77 50 80C53 84 69 79 68 73C67 65 47 61 47 49C47 30 68 13 88 14Q93 14 94 18Z"/>
+  <circle cx="47" cy="13" r="8.5" fill="#d44021"/>
+</svg>

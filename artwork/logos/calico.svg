@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="256" height="256" role="img" aria-label="Jay Shen · Calico">
+  <style>@media(prefers-color-scheme:dark){g{fill:#7e5946}}</style>
+  <path fill="#fff5de" d="M10 56Q2 31 4 23Q5 19 23 24Q28 20 34 19Q43 4 46 5Q51 6 54 15C77 13 97 31 97 54C97 80 77 95 49 95C28 95 8 82 10 56Z"/>
+  <g fill="#232120">
+    <path d="M11 51C7 45 1 22 5 21C8 19 20 22 26 25Z"/>
+    <path d="M54 15C78 12 97 32 97 54C92 63 82 61 78 54C70 41 63 41 53 48C60 38 60 26 54 15Z"/>
+    <path d="M31 50C36 50 42 47 45 42C45 50 36 56 31 50Z"/>
+  </g>
+  <path fill="#ec4a1e" d="M11 56C11 42 14 26 34 19Q41 4 45 4C49 4 53 18 53 35C49 32 43 29 38 29C36 46 19 48 11 56Z"/>
+  <path fill="#df4019" d="M97 54C95 80 78 96 50 96C29 96 8 87 8 70C8 59 17 54 29 56C44 59 53 74 70 74C84 74 93 66 97 54Z"/>
+</svg>

@@ -1,0 +1,146 @@
+@font-face {
+	font-family: Newsreader;
+	src: url('@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2') format('woff2');
+	font-weight: 200 800;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Instrument Sans';
+	src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2');
+	font-weight: 400 700;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Plex Mono';
+	src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+	font-weight: 500;
+	font-display: swap;
+}
+
+* {
+	box-sizing: border-box;
+}
+[hidden] {
+	display: none !important;
+}
+body {
+	--dusk: 0;
+	/* Warm the sky before blue hour. The ink changes at the midpoint. */
+	--gold: clamp(0%, var(--dusk) / 0.32 * 100%, 100%);
+	--twilight: clamp(0%, (var(--dusk) - 0.32) / 0.3 * 100%, 100%);
+	--late: clamp(0%, (var(--dusk) - 0.62) / 0.38 * 100%, 100%);
+	--sunset: color-mix(in srgb, #f8f5ed, #f7b585 var(--gold));
+	--sky: color-mix(in srgb, #523b54, #161c2c var(--late));
+	--paper: color-mix(in srgb, var(--sunset), var(--sky) var(--twilight));
+	--ink: color-mix(in srgb, #2b2723, black calc(var(--dusk) * 200%));
+	--dim: #665e54;
+	--accent: #bd351c;
+	--rule: color-mix(in srgb, #635647, #261014 calc(var(--dusk) * 200%));
+	--side: clamp(20px, 5.4vw, 108px);
+	--left: max(var(--side), env(safe-area-inset-left));
+	--right: max(var(--side), env(safe-area-inset-right));
+	--top: clamp(24px, 7.1dvh, 88px);
+	--bottom: clamp(20px, 6dvh, 76px);
+	--mono: 'Plex Mono', ui-monospace, monospace;
+	--ui: 'Instrument Sans', system-ui, sans-serif;
+	--display: Newsreader, Georgia, serif;
+	margin: 0;
+	color: var(--ink);
+	background: var(--paper);
+	font: 450 1rem/1.4 var(--ui);
+	-webkit-font-smoothing: antialiased;
+}
+body.night {
+	--ink: color-mix(in srgb, white, #fff4df var(--late));
+	--dim: #cbc2b5;
+	--accent: #ff9677;
+	--rule: #dbd0bb;
+}
+body::before,
+body::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+body::before {
+	background: radial-gradient(ellipse 70% 75% at 51% 53%, #fff0c8, transparent);
+	opacity: min(calc(var(--dusk) * 1.8), calc((0.5 - var(--dusk)) * 3));
+}
+body.night::before {
+	background: radial-gradient(ellipse 60% 72% at 52% 52%, #354364, #22304a 57%, transparent 100%);
+	opacity: calc(var(--dusk) * 2 - 1);
+}
+body::after {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h192v192H0z'/%3E%3C/svg%3E");
+	mix-blend-mode: multiply;
+	opacity: 0.084;
+}
+.night::after {
+	mix-blend-mode: soft-light;
+	opacity: 0.15;
+}
+button,
+a {
+	appearance: none;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-decoration: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
+}
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 5px;
+}
+svg {
+	display: block;
+	width: 1em;
+	height: 1em;
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.6;
+}
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Keep the signature and light switch anchored as the page underneath changes.
+   An opaque old surface prevents a white dip in the middle of a night transition. */
+@media (prefers-reduced-motion: no-preference) {
+	body:not(.zoomed) .mast h1, .masthead .signature { view-transition-name: signature; }
+	#light { view-transition-name: daylight; }
+	::view-transition-group(signature),
+	::view-transition-group(daylight) {
+		animation-duration: .33s;
+		animation-timing-function: cubic-bezier(.24,.74,.2,1);
+	}
+	::view-transition-old(root), ::view-transition-new(root) {
+		mix-blend-mode: normal;
+		animation-duration: .32s;
+		animation-fill-mode: both;
+		animation-timing-function: cubic-bezier(.33,.04,.2,1);
+	}
+	::view-transition-old(root) { animation-name: hold; }
+	::view-transition-new(root) { animation-name: reveal; }
+	@keyframes hold { from, to { opacity: 1; } }
+	@keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+	[data-astro-transition-fallback="old"] main { animation: reveal .12s ease-in reverse both; }
+	[data-astro-transition-fallback="new"] main { animation: reveal .2s ease-out both; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
+	/* In close-up the switch is in the opposite corner. Fade it with the view. */
+	.zoomed #light { view-transition-name: none; }
+}

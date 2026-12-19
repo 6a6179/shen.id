@@ -1,0 +1,123 @@
+<script is:inline>
+	if (document.documentElement.hasAttribute('data-night')) {
+		document.body.classList.add('night');
+		document.body.style.setProperty('--dusk', '1');
+	}
+</script>
+<button type="button" id="light" transition:persist="daylight" role="switch" aria-label="Night mode" aria-checked="false" hidden>
+	<svg viewBox="0 0 96 44" aria-hidden="true">
+		<defs>
+			<linearGradient id="day-sky" x2="0" y2="1">
+				<stop class="sky-top" stop-color="#efc087" />
+				<stop class="sky-base" offset=".72" stop-color="#ffe9bd" />
+			</linearGradient>
+			<linearGradient id="night-sky" x2="0" y2="1">
+				<stop stop-color="#263456" />
+				<stop offset="1" stop-color="#7086a1" />
+			</linearGradient>
+			<linearGradient id="porcelain" x2=".33" y2="1">
+				<stop stop-color="#fffef5" />
+				<stop offset="1" stop-color="#f9eed6" />
+			</linearGradient>
+			<mask id="eclipse" maskUnits="userSpaceOnUse" x="8" y="8" width="28" height="28">
+				<rect x="8" y="8" width="28" height="28" fill="white" />
+				<circle class="cutout" cx="26.6" cy="17.4" r="9.2" fill="black" />
+			</mask>
+		</defs>
+		<rect width="96" height="44" fill="url(#day-sky)" />
+		<g class="night-sky">
+			<rect width="96" height="44" fill="url(#night-sky)" />
+			<path fill="#fff3c9" d="M16 10l.88 3.1L20 14l-3.12.9L16 18l-.87-3.1L12 14l3.13-.9zM43 7l.75 2.25L46 10l-2.25.75L43 13l-.75-2.25L40 10l2.25-.75z" />
+			<circle cx="29" cy="9" r="1.15" fill="#fff3c9" />
+		</g>
+		<g class="ridges">
+			<!-- A little lakeside pavilion. The roof follows the eaves of the house. -->
+			<path class="far" d="M-3 32C8 28 10 17 16 17S22 24 27 24C32 24 33 13 39 13C45 13 42 22 49 22C56 22 55 16 60 16C65 16 64 25 71 25L88 22L102 30V44H-3Z" />
+			<path class="near" d="M-3 27Q8 28 15 23C22 19 25 31 35 31C46 31 44 23 50 23S58 30 64 29C73 28 85 19 100 21V46H-3Z" />
+			<path class="lake" d="M-2 32Q27 33 46 31.5L99 33V46H-2Z" />
+			<path class="bank" d="M-3 26C8 24 11 30 20 31L35 34L13 35V40L36 41L55 40Q67 38 80 38L64 36L82 35L58 33C67 31 69 27 76 27S89 31 101 24V47H-3Z" />
+			<path class="bank" d="M74 11h1l.7 3q5 5 10.4 3.2l-3.5 3H66.4l-3.5-3q5.4 1.8 10.4-3ZM68 20h2v10h-2zm11 0h2v10h-2zm-6 0h1.6v8H73z"/>
+			<path class="bank" d="M32 33q7 1 16 0l-3 2h-10zm3-.4q2-5 6 0z"/>
+			<path class="glints" d="M30 37h9l-2 1h-9zm18-3h9v1h-9zm-3 3h20l-4 1H44z"/>
+		</g>
+		<rect class="rim" x=".5" y=".5" width="95" height="43" rx="21.5" fill="none" />
+		<g class="knob">
+			<circle cx="22" cy="22" r="17.5" fill="url(#porcelain)" stroke="#fffdf4" />
+			<path class="rays" stroke="#d64420" stroke-width="2.1" d="M22 10.6V13.5M22 30.5V33.4M10.6 22H13.5M30.5 22H33.4M14 14l2 2M28 28l2 2M14 30l2-2M28 16l2-2" />
+			<g mask="url(#eclipse)">
+				<circle class="orb" cx="22" cy="22" r="10" />
+			</g>
+			<path class="star" fill="#26355b" d="M28 12.5l1.2 3.5 3.3 1-3.3 1-1.2 3.5-1.2-3.5-3.3-1 3.3-1z" />
+		</g>
+	</svg>
+</button>
+
+<style>
+	#light {
+		--mix: calc(var(--dusk) * 100%);
+		display: grid;
+		place-items: center;
+		width: clamp(78px, 7.15vw, 104px);
+		min-height: 44px;
+		margin-top: -0.45em;
+		border-radius: 100px;
+		pointer-events: auto;
+		touch-action: pan-y;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	#light svg {
+		width: 100%;
+		height: auto;
+		border-radius: inherit;
+		overflow: hidden;
+		fill: none;
+		stroke: none;
+		stroke-width: 1;
+		pointer-events: none;
+		box-shadow: 0 1px 2px #4021071f;
+	}
+	#light:active { cursor: grabbing; }
+	@media (hover: hover) {
+		#light:hover svg { box-shadow: 0 2px 7px #40210733; }
+	}
+	.rim {
+		stroke: color-mix(in srgb, #3f2e1645, #dce6ff66 var(--mix));
+	}
+	.sky-top { stop-color: color-mix(in srgb, #efc087, #e1755b var(--gold)); }
+	.sky-base { stop-color: color-mix(in srgb, #ffe9bd, #ffcb82 var(--gold)); }
+	.night-sky { opacity: clamp(0, (var(--dusk) - .28) * 2, 1); }
+	.ridges { transform: translateX(calc(-2px * var(--dusk))); }
+	.far { fill: color-mix(in srgb, #93a1a0, #8395b0 var(--mix)); }
+	.lake { fill: color-mix(in srgb, #a4c7b6, #536f90 var(--mix)); }
+	.glints { fill: color-mix(in srgb, #fff3c7, #e1e2e8 var(--mix)); }
+	.near { fill: color-mix(in srgb, #58776f, #36496b var(--mix)); }
+	.bank { fill: color-mix(in srgb, #315851, #202f4a var(--mix)); }
+	.knob {
+		transform-origin: 22px 22px;
+		transform: translateX(calc(52px * var(--dusk))) scale(var(--press, 1));
+		filter: drop-shadow(0 1px 2px #24190e47);
+	}
+	#light:active .knob { --press: .94; }
+	.orb, .rays { transform-origin: 22px 22px; }
+	.orb {
+		fill: color-mix(in srgb, #d64420, #26355b var(--mix));
+		transform: scale(calc(.54 + .46 * var(--dusk)));
+	}
+	.rays {
+		transform: rotate(calc(65deg * var(--dusk))) scale(calc(1 - .35 * var(--dusk)));
+		opacity: calc(1 - 1.9 * var(--dusk));
+	}
+	.cutout {
+		transform: translate(calc(10px - 10px * var(--dusk)), calc(-10px + 10px * var(--dusk)));
+	}
+	.star {
+		opacity: calc(2 * var(--dusk) - 1);
+		transform-origin: 28px 17px;
+		transform: scale(var(--dusk));
+	}
+	:global(.zoomed) #light { margin: 0; }
+	@media (prefers-reduced-motion: no-preference) {
+		#light svg { transition: box-shadow .18s; }
+	}
+</style>

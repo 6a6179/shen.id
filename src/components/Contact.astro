@@ -1,0 +1,261 @@
+---
+import PorchCat from './PorchCat.astro';
+---
+
+<dialog id="contact" aria-labelledby="contact-title" data-nosnippet>
+	<div class="sheet">
+		<header>
+			<h2 id="contact-title"><PorchCat />Contact</h2>
+			<button class="close" type="button" data-close aria-label="Close">
+				<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+			</button>
+		</header>
+		<form id="contact-form">
+			<label>
+				<span>Name</span>
+				<input name="name" autocomplete="name" maxlength="100" required autofocus />
+			</label>
+			<label>
+				<span>Email</span>
+				<input name="email" type="email" autocomplete="email" maxlength="254" required />
+			</label>
+			<label>
+				<span>Message</span>
+				<textarea name="message" maxlength="5000" required></textarea>
+			</label>
+			<div
+				class="cf-turnstile"
+				data-sitekey="0x4AAAAAADzncJEwqw9wYIHB"
+				data-theme="light"
+				data-size="flexible"
+				data-action="turnstile-spin-v1"
+			></div>
+			<div class="foot">
+				<button class="send" type="submit">Send
+					<svg viewBox="0 0 20 18" aria-hidden="true"><path d="M2 9h15m-6-6 6 6-6 6" /></svg>
+				</button>
+				<p id="form-status" role="status" aria-live="polite"></p>
+			</div>
+		</form>
+	</div>
+</dialog>
+
+<script>
+	export {};
+	declare global {
+		interface Window {
+			turnstile?: { reset(): void };
+		}
+	}
+
+	const SUBMIT_URL = 'https://contact.shen.id';
+	const dialog = document.querySelector<HTMLDialogElement>('#contact')!;
+	const openBtn = document.getElementById('contact-open')!;
+	const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+	const status = document.getElementById('form-status')!;
+	const sendBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+	let turnstileLoaded = false;
+	let submitGen = 0;
+
+	openBtn.addEventListener('click', () => {
+		dialog.showModal();
+		if (!turnstileLoaded) {
+			turnstileLoaded = true;
+			const widget = form.querySelector<HTMLElement>('.cf-turnstile')!;
+			widget.dataset.theme = document.body.classList.contains('night') ? 'dark' : 'light';
+			if (widget.clientWidth < 300) widget.dataset.size = 'compact';
+			const s = document.createElement('script');
+			s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+			s.async = true;
+			s.onerror = () => {
+				turnstileLoaded = false;
+				s.remove();
+				status.textContent = 'Verification failed to load — check your connection and reopen.';
+			};
+			document.head.appendChild(s);
+		}
+	});
+
+	/* dismiss on backdrop only when the press both starts and ends there,
+	   so dragging a text selection out of a field doesn't close the form */
+	let pressedBackdrop = false;
+	dialog.addEventListener('pointerdown', (e) => (pressedBackdrop = e.target === dialog));
+	dialog.addEventListener('click', (e) => {
+		if ((e.target instanceof Element && e.target.closest('[data-close]')) || (e.target === dialog && pressedBackdrop)) dialog.close();
+	});
+	dialog.addEventListener('close', () => {
+		submitGen++;
+		status.textContent = '';
+		sendBtn.disabled = false;
+		/* Safari doesn't focus buttons on click, so native focus-return misses */
+		openBtn.focus();
+	});
+
+	form.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		const formData = new FormData(form);
+		const token = formData.get('cf-turnstile-response');
+		if (!token) {
+			status.textContent = window.turnstile
+				? 'Please complete the verification.'
+				: 'Verification is still loading — one moment.';
+			return;
+		}
+		const gen = ++submitGen;
+		sendBtn.disabled = true;
+		status.textContent = 'Sending…';
+		try {
+			const response = await fetch(SUBMIT_URL, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					name: formData.get('name'),
+					email: formData.get('email'),
+					message: formData.get('message'),
+					token,
+				}),
+			});
+			const result = await response.json().catch(() => ({}));
+			if (gen !== submitGen) return;
+			if (!response.ok || result.success !== true) {
+				throw new Error(result.error || 'Message delivery is temporarily unavailable.');
+			}
+			form.reset();
+			window.turnstile?.reset();
+			status.textContent = 'Sent.';
+		} catch (error) {
+			if (gen !== submitGen) return;
+			status.textContent =
+				error instanceof Error ? error.message : 'Message delivery is temporarily unavailable.';
+			window.turnstile?.reset();
+		} finally {
+			if (gen === submitGen) sendBtn.disabled = false;
+		}
+	});
+</script>
+
+<style>
+	dialog {
+		width: min(27.5rem, calc(100% - 1.75rem));
+		max-width: none;
+		max-height: calc(100dvh - 2rem);
+		padding: 0;
+		overflow: hidden;
+		border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+		border-radius: 12px;
+		background: var(--paper);
+		color: var(--ink);
+		box-shadow: 0 2px 6px #20150615, 0 22px 82px -16px #21150669;
+	}
+	dialog::backdrop {
+		background: rgb(29 24 20 / .37);
+		backdrop-filter: blur(9px);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		dialog,
+		dialog::backdrop {
+			opacity: 0;
+			transition:
+				opacity 0.2s,
+				transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+				overlay 0.2s allow-discrete,
+				display 0.2s allow-discrete;
+		}
+		dialog {
+			transform: translateY(8px);
+		}
+		dialog[open],
+		dialog[open]::backdrop {
+			opacity: 1;
+			transform: none;
+		}
+		@starting-style {
+			dialog[open],
+			dialog[open]::backdrop {
+				opacity: 0;
+			}
+			dialog[open] {
+				transform: translateY(8px);
+			}
+		}
+	}
+
+	/* Keep the submit button reachable with the on-screen keyboard open. */
+	.sheet {
+		max-height: calc(100dvh - 2rem - 2px);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: clamp(1rem, 5.2vw, 2rem);
+	}
+	.sheet header, .foot, h2, .send {
+		display: flex;
+		align-items: center;
+	}
+	.sheet header {
+		justify-content: space-between;
+		margin-bottom: 1.36rem;
+	}
+	h2 {
+		gap: .29em;
+		margin: 0;
+		font: 490 2.6rem/1 var(--display);
+		letter-spacing: -.045em;
+	}
+	.close {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		margin: -.5rem -.6rem 0 0;
+		color: var(--dim);
+		font-size: 1.45rem;
+	}
+	.close:hover { color: var(--ink); }
+	#contact-form, #contact-form label {
+		display: grid;
+		grid-template-columns: minmax(0,1fr);
+		gap: 1.1rem;
+	}
+	#contact-form label { gap: .375rem; }
+	#contact-form label span, .send {
+		font: 560 .96rem/1.4 var(--ui);
+		letter-spacing: -.012em;
+	}
+	#contact-form input, #contact-form textarea {
+		appearance: none;
+		width: 100%;
+		min-height: 44px;
+		padding: .64rem .83rem;
+		background: color-mix(in srgb, var(--paper) 94%, white);
+		border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+		border-radius: 5px;
+		color: inherit;
+		font: inherit;
+		font-size: 1rem;
+	}
+	#contact-form input:focus, #contact-form textarea:focus {
+		outline: none;
+		border-color: var(--accent);
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+	}
+	#contact-form textarea { min-height: 7.5rem; resize: vertical; }
+	.cf-turnstile { min-height: 65px; overflow: auto; }
+	.foot { gap: 1rem; }
+	.send {
+		flex: none;
+		gap: .9rem;
+		min-height: 46px;
+		border-radius: 5px;
+		padding: .75rem 1.25rem;
+		background: var(--accent);
+		color: var(--paper);
+	}
+	.send svg { width: 1.25rem; height: 1.125rem; }
+	.send:hover { background: var(--ink); }
+	.send:disabled { opacity: .67; cursor: wait; }
+	#form-status {
+		margin: 0;
+		font-size: .9rem;
+		color: var(--dim);
+	}
+</style>

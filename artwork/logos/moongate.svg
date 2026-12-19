@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="256" height="256" role="img" aria-label="Jay Shen · Moon gate">
+  <style>@media(prefers-color-scheme:dark){.gate{fill:#26776a}}</style>
+  <path fill="#184e48" class="gate" d="M98 50A48 48 0 1 1 2 50A48 48 0 1 1 98 50Z"/>
+  <path fill="#fff6db" d="M15 55A35.4 35.4 0 1 1 85 55C76 54 59 57 59 62C59 67 86 66 52 90C67 72 32 79 32 69C32 62 45 60 53 55Q34 57 15 55Z"/>
+  <circle cx="52" cy="36" r="10.5" fill="#e54b2d"/>
+</svg>

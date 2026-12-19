@@ -1,0 +1,25 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import display from '@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2?url';
+import ui from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+---
+
+<!-- Apply the tab's paper colour before the first stylesheet or the body arrives. -->
+<style is:global is:inline>
+	html { background: #f8f5ed; }
+	html[data-night] { background: #161c2c; color-scheme: dark; }
+</style>
+<script is:inline>
+	try {
+		if (sessionStorage.getItem('shen.night') === 'true') {
+			document.documentElement.setAttribute('data-night', '');
+			document.querySelector('meta[name="theme-color"]').content = '#161c2c';
+		}
+	} catch {}
+</script>
+<link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={ui} as="font" type="font/woff2" crossorigin />
+<ClientRouter />
+<script>
+	import '../scripts/navigation';
+</script>

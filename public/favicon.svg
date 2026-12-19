@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 100 100">
+  <style>.fur{fill:#292320}.ginger{fill:#e64b20}.eyes{fill:#fff4dd}@media(prefers-color-scheme:dark){.fur{fill:#fff1dc}.eyes{fill:#292320}}@media(max-width:24px){.eyes{display:none}}</style>
+  <path class="fur" d="M5 13Q5 8 8 10L15 15Q19 14 22 15L28 10Q30 9 30 15C42 13 49 20 48 32L44 65C42 84 34 92 21 92C10 92 4 84 4 76C4 69 7 63 12 61Q17 60 18 65Q19 67 17 71C14 78 18 81 22 81C28 81 30 76 31 67L35 36L21 36C22 42 15 43 14 37C7 36 5 32 5 26Z"/>
+  <path class="ginger" d="M20 15L28 10Q30 8 31 15C43 13 49 20 48 32L47 41Q41 38 35 40L35 36L31 36C36 29 32 19 20 15Z"/>
+  <path class="ginger" d="M5 78C3 69 7 63 12 61Q17 60 18 65Q19 68 17 71Q15 74 17 78Z"/>
+  <path class="eyes" d="M8 25Q11 28 15 25C14 30 9 30 8 25Z"/>
+  <path class="eyes" d="M18 25Q22 28 25 25C24 30 19 30 18 25Z"/>
+  <path class="fur" d="M91 35L87 35C86 25 82 19 73 19C67 19 63 23 63 29C63 44 95 46 95 67C95 82 83 91 68 91C60 91 53 89 47 85L51 66L55 66C55 80 62 86 70 86C79 86 83 81 83 74C83 58 51 56 51 34C51 22 61 14 74 14C82 14 89 16 93 19Z"/>
+</svg>

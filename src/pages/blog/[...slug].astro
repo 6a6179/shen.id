@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import PorchCat from '../../components/PorchCat.astro';
+import Blog from '../../layouts/Blog.astro';
+import { publishedPosts, type Post } from '../../lib/blog';
+
+export async function getStaticPaths() {
+	const posts = await publishedPosts();
+	return posts.map((post, i) => ({ params: { slug: post.entry.id }, props: { post, next: posts[i + 1] } }));
+}
+
+interface Props { post: Post; next?: Post }
+const { post, next } = Astro.props;
+const { Content, headings } = await render(post.entry);
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+
+<Blog title={post.title} description={post.description} date={post.date} article>
+	{sections.length >= 3 && (
+		<aside class="margin">
+			<nav aria-label="On this page">
+				<a href="#main">Beginning</a>
+				{sections.map(({ slug, text }) => <a href={'#' + slug}>{text}</a>)}
+			</nav>
+		</aside>
+	)}
+	<article>
+		<div class="byline">
+			<a class="link" href="/blog/">
+				<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H2m6-6L2 9l6 6"/></svg>
+				Blog
+			</a>
+			{post.date && <time datetime={post.date.toISOString()}>{post.dateLabel}</time>}
+		</div>
+		<div class="prose">
+			{!post.leadingTitle && <h1>{post.title}</h1>}
+			<Content />
+		</div>
+		{next && <a class="next" href={next.href}><span>Read next</span>{next.title}</a>}
+		<footer>
+			<a class="link" href="/blog/">
+				<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H2m6-6L2 9l6 6"/></svg>
+				All posts
+			</a>
+			<a class="seal" href="/" aria-label="Back to the house"><PorchCat /></a>
+		</footer>
+	</article>
+</Blog>

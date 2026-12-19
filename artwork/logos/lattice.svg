@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="256" height="256" role="img" aria-label="Jay Shen · Lattice">
+  <style>@media(prefers-color-scheme:dark){g{stroke:#fce8ba}}</style>
+  <g fill="none" stroke="#153650" stroke-width="7.5" stroke-linejoin="miter">
+    <path d="M8 8H92V92H8Z"/>
+    <path d="M8 25H41V75H24V54H8M92 25H59V49H76V75H57V92"/>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+---
+import Blog from '../../layouts/Blog.astro';
+import Riverside from '../../components/Riverside.astro';
+import { publishedPosts } from '../../lib/blog';
+
+const posts = await publishedPosts();
+---
+
+<Blog title="Blog">
+	<section class="archive" aria-labelledby="blog-title">
+		<div class="archive-head">
+			<h1 id="blog-title">Blog</h1>
+			<a class="link" data-astro-reload href="/blog/rss.xml" aria-label="RSS feed">
+				<svg viewBox="0 0 18 18" aria-hidden="true">
+					<circle cx="3.4" cy="14.6" r="1.6" fill="currentColor" stroke="none"/>
+					<path d="M2.8 8.7a6.5 6.5 0 0 1 6.5 6.5M2.8 3a12.2 12.2 0 0 1 12.2 12.2" />
+				</svg>
+				RSS
+			</a>
+		</div>
+		{posts.length ? (
+			<ol class="posts" role="list" aria-label="Blog posts">
+				{posts.map(({ title, description, date, dateLabel, href, cover, nightCover }) => (
+					<li>
+						<a href={href}>
+							<div class="entry-head">
+								{date && <time datetime={date.toISOString()}>{dateLabel}</time>}
+								{cover && (
+									<span class="preview" aria-hidden="true">
+										<img src={cover} alt="" loading="lazy" />
+										{nightCover && <img src={nightCover} alt="" loading="lazy" />}
+									</span>
+								)}
+								<svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12h27M20.25 3.5 29 12l-8.75 8.5"/></svg>
+							</div>
+							<h2>{title}</h2>
+							{description && <p>{description}</p>}
+						</a>
+					</li>
+				))}
+			</ol>
+		) : <p class="empty">No posts yet.</p>}
+		<a class="link back" href="/">
+			<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H2m6-6L2 9l6 6"/></svg>
+			Back to the house
+		</a>
+	</section>
+	<Riverside />
+</Blog>
